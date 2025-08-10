@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблица Умножения - Обучение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            min-width: 180px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .green { color: #2ecc71; }
+        .blue { color: #3498db; }
+        .purple { color: #9b59b6; }
+        .orange { color: #e67e22; }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .settings select, .settings button {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .settings select:focus, .settings button:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .settings button {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings button:hover {
+            background: #5a6fd8;
+        }
+
+        .question {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .multiplication {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .answer-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 1.8rem;
+            text-align: center;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .check-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .check-btn:hover {
+            background: #27ae60;
+        }
+
+        .check-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .multiplication-table {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+
+        td {
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tips {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .tips li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .streak-animation {
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Таблица Умножения</h1>
+            <p class="subtitle">Практикуйтесь и улучшайте свои навыки умножения</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Правильно</h3>
+                <div class="value green" id="score">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Всего</h3>
+                <div class="value blue" id="total">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Серия</h3>
+                <div class="value purple" id="streak">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Лучшая</h3>
+                <div class="value orange" id="bestStreak">0</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Практика</h2>
+                
+                <div class="settings">
+                    <button id="newQuestion">
+                        🔄 Новый вопрос
+                    </button>
+                </div>
+
+                <div class="question">
+                    <div class="multiplication" id="question">?</div>
+                    
+                    <input type="number" class="answer-input" id="answer" placeholder="Введите ответ">
+                    
+                    <button class="check-btn" id="checkAnswer">Проверить</button>
+                    
+                    <div id="feedback"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📖 Таблица умножения (1-10)</h3>
+                <div class="multiplication-table" id="multiplicationTable"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💡 Советы по изучению</h3>
+            <ul class="tips">
+                <li><span class="emoji">🎯</span> Начинайте с простых чисел (1, 2, 5, 10)</li>
+                <li><span class="emoji">⏰</span> Практикуйтесь регулярно по 10-15 минут в день</li>
+                <li><span class="emoji">🔍</span> Используйте таблицу для проверки своих ответов</li>
+                <li><span class="emoji">🔍</span> Обратите внимание на закономерности (например, умножение на 9)</li>
+                <li><span class="emoji">👥</span> Попросите кого-нибудь проверить вас</li>
+                <li><span class="emoji">🏆</span> Ставьте цели и отмечайте достижения</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Удачи в изучении! 🌟</p>
+            <p>Если всё выучиш то получишь телефон!!!!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Variables
+        let currentQuestion = {};
+        let score = 0;
+        let totalQuestions = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let showResult = false;
+        const difficulty = 10; // Fixed to 10 as requested
+
+        // DOM Elements
+        const scoreEl = document.getElementById('score');
+        const totalEl = document.getElementById('total');
+        const streakEl = document.getElementById('streak');
+        const bestStreakEl = document.getElementById('bestStreak');
+        const questionEl = document.getElementById('question');
+        const answerEl = document.getElementById('answer');
+        const checkBtn = document.getElementById('checkAnswer');
+        const feedbackEl = document.getElementById('feedback');
+        const newQuestionBtn = document.getElementById('newQuestion');
+        const multiplicationTableEl = document.getElementById('multiplicationTable');
+
+        // Generate random multiplication question (1-10)
+        function generateQuestion() {
+            const num1 = Math.floor(Math.random() * difficulty) + 1;
+            const num2 = Math.floor(Math.random() * difficulty) + 1;
+            
+            currentQuestion = {
+                num1: num1,
+                num2: num2,
+                answer: num1 * num2
+            };
+            
+            questionEl.textContent = `${num1} × ${num2} = ?`;
+            answerEl.value = '';
+            feedbackEl.innerHTML = '';
+            showResult = false;
+            checkBtn.textContent = 'Проверить';
+            checkBtn.disabled = false;
+            answerEl.focus();
+        }
+
+        // Check user's answer
+        function checkAnswer() {
+            if (showResult) return;
+            
+            const userAnswer = parseInt(answerEl.value);
+            
+            if (isNaN(userAnswer)) {
+                feedbackEl.innerHTML = '<div class="feedback">Пожалуйста, введите число</div>';
+                return;
+            }
+
+            totalQuestions++;
+            totalEl.textContent = totalQuestions;
+
+            if (userAnswer === currentQuestion.answer) {
+                feedbackEl.innerHTML = `<div class="feedback correct">✅ Правильно! Ответ: ${currentQuestion.answer}</div>`;
+                score++;
+                scoreEl.textContent = score;
+                
+                streak++;
+                streakEl.textContent = streak;
+                
+                if (streak > bestStreak) {
+                    bestStreak = streak;
+                    bestStreakEl.textContent = bestStreak;
+                    streakEl.classList.add('streak-animation');
+                    setTimeout(() => streakEl.classList.remove('streak-animation'), 1000);
+                }
+            } else {
+                feedbackEl.innerHTML = `<div class="feedback incorrect">❌ Неправильно. Правильный ответ: ${currentQuestion.answer}</div>`;
+                streak = 0;
+                streakEl.textContent = streak;
+            }
+            
+            showResult = true;
+            checkBtn.textContent = 'Следующий вопрос';
+            checkBtn.disabled = false;
+        }
+
+        // Generate multiplication table (1-10)
+        function generateMultiplicationTable() {
+            let html = '<table><thead><tr><th>#</th>';
+            
+            // Header row (1-10)
+            for (let i = 1; i <= 10; i++) {
+                html += `<th>${i}</th>`;
+            }
+            html += '</tr></thead><tbody>';
+            
+            // Data rows (1-10)
+            for (let i = 1; i <= 10; i++) {
+                html += `<tr class="${i % 2 === 0 ? 'even' : ''}"><th>${i}</th>`;
+                for (let j = 1; j <= 10; j++) {
+                    html += `<td>${i * j}</td>`;
+                }
+                html += '</tr>';
+            }
+            
+            html += '</tbody></table>';
+            multiplicationTableEl.innerHTML = html;
+        }
+
+        // Event Listeners
+        checkBtn.addEventListener('click', function() {
+            if (showResult) {
+                generateQuestion();
+            } else {
+                checkAnswer();
+            }
+        });
+
+        newQuestionBtn.addEventListener('click', generateQuestion);
+
+        answerEl.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (showResult) {
+                    generateQuestion();
+                } else {
+                    checkAnswer();
+                }
+            }
+        });
+
+        // Initialize
+        generateQuestion();
+        generateMultiplicationTable();
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'n' || e.key === 'N') {
+                e.preventDefault();
+                generateQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
